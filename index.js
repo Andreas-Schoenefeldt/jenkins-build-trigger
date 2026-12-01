@@ -1,8 +1,6 @@
-const cliProgress = require("cli-progress");
-const log = require("fancy-log");
 /**
  *
- * @param {{buildUrl: string, username: string, token: string}} options
+ * @param {{buildUrl: string, username: string, token: string, parameters: Record<string,string|number>}} options
  * @param {function} done
  */
 module.exports = function (options, done) {
@@ -35,9 +33,11 @@ module.exports = function (options, done) {
 
                 log(`Starting a new deploy for ${urlBase}`);
 
+                const hasParameters = Object.keys(options.parameters).length > 0;
+
                 needle.post(
-                    urlBase + 'build',
-                    {},
+                    urlBase + ( hasParameters ? 'buildWithParameters' : 'build'),
+                    hasParameters ? options.parameters : {},
                     authOptions,
                     (err, res) => {
                         if (err) {

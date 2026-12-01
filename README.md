@@ -20,3 +20,22 @@ deploy({
         // do whatever after the deploy
     });
 ````
+
+or if you have a parametrizised build:
+
+```js
+const deploy = require('jenkins-build-trigger');
+
+deploy({
+    buildUrl: deployJobUrl,
+    parameters: {
+      NAME1: 'value1',
+      NAME2: 'value2',  
+    },
+    username: process.env.JENKINS_USERNAME,
+    token: process.env.JENKINS_TOKEN
+    }, (err) => {
+        // do whatever after the deploy
+    });
+```
+
