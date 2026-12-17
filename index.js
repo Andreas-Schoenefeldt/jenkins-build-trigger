@@ -33,7 +33,7 @@ module.exports = function (options, done) {
 
                 log(`Starting a new deploy for ${urlBase}`);
 
-                const hasParameters = Object.keys(options.parameters).length > 0;
+                const hasParameters = options.parameters && Object.keys(options.parameters).length > 0;
 
                 needle.post(
                     urlBase + ( hasParameters ? 'buildWithParameters' : 'build'),
