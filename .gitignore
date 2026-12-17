@@ -131,3 +131,6 @@ dist
 
 # .env
 .env
+
+# IDE
+.idea
