@@ -1,6 +1,6 @@
 {
   "name": "jenkins-build-trigger",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Allows to trigger builds via the Jenkins api",
   "main": "index.js",
   "scripts": {
